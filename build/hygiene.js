@@ -63,7 +63,7 @@ function hygiene(some, linting = true) {
 			}
 			// Please do not add symbols that resemble ASCII letters!
 			// eslint-disable-next-line no-misleading-character-class
-			const m = /([^\t\n\r\x20-\x7E⊃⊇✔︎✓🎯⚠️🛑🔴🚗🚙🚕🎉✨❗⇧⌥⌘×÷¦⋯…↑↓￫→←↔⟷·•●◆▼⟪⟫┌└├⏎↩√φ]+)/g.exec(line);
+			const m = /([^\t\n\r\x20-\x7E⊃⊇✔︎✓🎯🧪✍️⚠️🛑🔴🚗🚙🚕🎉✨❗⇧⌥⌘×÷¦⋯…↑↓￫→←↔⟷·•●◆▼⟪⟫┌└├⏎↩√φ]+)/g.exec(line);
 			if (m) {
 				console.error(
 					file.relative + `(${i + 1},${m.index + 1}): Unexpected unicode character: "${m[0]}" (charCode: ${m[0].charCodeAt(0)}). To suppress, use // allow-any-unicode-next-line`
@@ -261,54 +261,53 @@ function createGitIndexVinyls(paths) {
 	return pall(fns, { concurrency: 4 }).then((r) => r.filter((p) => !!p));
 }
 
-// Void - NO PRE COMMIT HOOKS!!!! for now... - Void team
-// // this allows us to run hygiene as a git pre-commit hook
-// if (require.main === module) {
-// 	const cp = require('child_process');
+// this allows us to run hygiene as a git pre-commit hook
+if (require.main === module) {
+	const cp = require('child_process');
 
-// 	process.on('unhandledRejection', (reason, p) => {
-// 		console.log('Unhandled Rejection at: Promise', p, 'reason:', reason);
-// 		process.exit(1);
-// 	});
+	process.on('unhandledRejection', (reason, p) => {
+		console.log('Unhandled Rejection at: Promise', p, 'reason:', reason);
+		process.exit(1);
+	});
 
-// 	if (process.argv.length > 2) {
-// 		hygiene(process.argv.slice(2)).on('error', (err) => {
-// 			console.error();
-// 			console.error(err);
-// 			process.exit(1);
-// 		});
-// 	} else {
-// 		cp.exec(
-// 			'git diff --cached --name-only',
-// 			{ maxBuffer: 2000 * 1024 },
-// 			(err, out) => {
-// 				if (err) {
-// 					console.error();
-// 					console.error(err);
-// 					process.exit(1);
-// 				}
+	if (process.argv.length > 2) {
+		hygiene(process.argv.slice(2)).on('error', (err) => {
+			console.error();
+			console.error(err);
+			process.exit(1);
+		});
+	} else {
+		cp.exec(
+			'git diff --cached --name-only',
+			{ maxBuffer: 2000 * 1024 },
+			(err, out) => {
+				if (err) {
+					console.error();
+					console.error(err);
+					process.exit(1);
+				}
 
-// 				const some = out.split(/\r?\n/).filter((l) => !!l);
+				const some = out.split(/\r?\n/).filter((l) => !!l);
 
-// 				if (some.length > 0) {
-// 					console.log('Reading git index versions...');
+				if (some.length > 0) {
+					console.log('Reading git index versions...');
 
-// 					createGitIndexVinyls(some)
-// 						.then(
-// 							(vinyls) =>
-// 								new Promise((c, e) =>
-// 									hygiene(es.readArray(vinyls).pipe(filter(all)))
-// 										.on('end', () => c())
-// 										.on('error', e)
-// 								)
-// 						)
-// 						.catch((err) => {
-// 							console.error();
-// 							console.error(err);
-// 							process.exit(1);
-// 						});
-// 				}
-// 			}
-// 		);
-// 	}
-// }
+					createGitIndexVinyls(some)
+						.then(
+							(vinyls) =>
+								new Promise((c, e) =>
+									hygiene(es.readArray(vinyls).pipe(filter(all)))
+										.on('end', () => c())
+										.on('error', e)
+								)
+						)
+						.catch((err) => {
+							console.error();
+							console.error(err);
+							process.exit(1);
+						});
+				}
+			}
+		);
+	}
+}
