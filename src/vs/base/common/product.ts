@@ -60,6 +60,10 @@ export interface IProductConfiguration {
 	readonly date?: string;
 	readonly quality?: string;
 	readonly commit?: string;
+	/** Void IDE: custom version string (e.g. "1.4.9") */
+	readonly voidVersion?: string;
+	/** Void IDE: release identifier (e.g. "0044") */
+	readonly voidRelease?: string;
 
 	readonly nameShort: string;
 	readonly nameLong: string;

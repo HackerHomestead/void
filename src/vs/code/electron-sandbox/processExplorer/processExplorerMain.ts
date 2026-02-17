@@ -10,7 +10,7 @@ import { $, append } from '../../../base/browser/dom.js';
 import { createStyleSheet } from '../../../base/browser/domStylesheets.js';
 import { IListVirtualDelegate } from '../../../base/browser/ui/list/list.js';
 import { DataTree } from '../../../base/browser/ui/tree/dataTree.js';
-import { IDataSource, ITreeNode, ITreeRenderer } from '../../../base/browser/ui/tree/tree.js';
+import { IDataSource, ITreeNode, ITreeElementRenderDetails, ITreeRenderer } from '../../../base/browser/ui/tree/tree.js';
 import { RunOnceScheduler } from '../../../base/common/async.js';
 import { ProcessItem } from '../../../base/common/processes.js';
 import { IContextMenuItem } from '../../../base/parts/contextmenu/common/contextmenu.js';
@@ -118,7 +118,7 @@ class ProcessHeaderTreeRenderer implements ITreeRenderer<ProcessInformation, voi
 		return { name, CPU, memory, PID };
 	}
 
-	renderElement(node: ITreeNode<ProcessInformation, void>, index: number, templateData: IProcessItemTemplateData, height: number | undefined): void {
+	renderElement(node: ITreeNode<ProcessInformation, void>, index: number, templateData: IProcessItemTemplateData, details?: ITreeElementRenderDetails): void {
 		templateData.name.textContent = localize('name', "Process Name");
 		templateData.CPU.textContent = localize('cpu', "CPU (%)");
 		templateData.PID.textContent = localize('pid', "PID");
@@ -139,7 +139,7 @@ class MachineRenderer implements ITreeRenderer<MachineProcessInformation, void, 
 		data.name = append(row, $('.nameLabel'));
 		return data;
 	}
-	renderElement(node: ITreeNode<MachineProcessInformation, void>, index: number, templateData: IProcessRowTemplateData, height: number | undefined): void {
+	renderElement(node: ITreeNode<MachineProcessInformation, void>, index: number, templateData: IProcessRowTemplateData, details?: ITreeElementRenderDetails): void {
 		templateData.name.textContent = node.element.name;
 	}
 	disposeTemplate(templateData: IProcessRowTemplateData): void {
@@ -155,7 +155,7 @@ class ErrorRenderer implements ITreeRenderer<IRemoteDiagnosticError, void, IProc
 		data.name = append(row, $('.nameLabel'));
 		return data;
 	}
-	renderElement(node: ITreeNode<IRemoteDiagnosticError, void>, index: number, templateData: IProcessRowTemplateData, height: number | undefined): void {
+	renderElement(node: ITreeNode<IRemoteDiagnosticError, void>, index: number, templateData: IProcessRowTemplateData, details?: ITreeElementRenderDetails): void {
 		templateData.name.textContent = node.element.errorMessage;
 	}
 	disposeTemplate(templateData: IProcessRowTemplateData): void {
@@ -178,7 +178,7 @@ class ProcessRenderer implements ITreeRenderer<ProcessItem, void, IProcessItemTe
 
 		return { name, CPU, PID, memory };
 	}
-	renderElement(node: ITreeNode<ProcessItem, void>, index: number, templateData: IProcessItemTemplateData, height: number | undefined): void {
+	renderElement(node: ITreeNode<ProcessItem, void>, index: number, templateData: IProcessItemTemplateData, details?: ITreeElementRenderDetails): void {
 		const { element } = node;
 
 		const pid = element.pid.toFixed(0);

@@ -2417,6 +2417,23 @@ export const TokenizationRegistry: ITokenizationRegistry<ITokenizationSupport> =
 
 /**
  * @internal
+ * Void IDE: Tree-sitter tokenization support interface.
+ */
+export interface ITreeSitterTokenizationSupport {
+	readonly onDidChangeTokens: Event<{ textModel?: model.ITextModel; changes: import('./textModelEvents.js').IModelTokensChangedEvent }>;
+	readonly onDidChangeBackgroundTokenization: Event<{ textModel?: model.ITextModel } | void>;
+	tokenizeEncoded?(lineNumber: number, textModel: model.ITextModel): void;
+	guessTokensForLinesContent?(lineNumber: number, textModel: model.ITextModel, lines: string[]): Uint32Array[] | null;
+}
+
+/**
+ * @internal
+ * Void IDE: Registry for tree-sitter tokenization supports.
+ */
+export const TreeSitterTokenizationRegistry: ITokenizationRegistry<ITreeSitterTokenizationSupport> = new TokenizationRegistryImpl() as ITokenizationRegistry<ITreeSitterTokenizationSupport>;
+
+/**
+ * @internal
  */
 export enum ExternalUriOpenerPriority {
 	None = 0,

@@ -906,7 +906,7 @@ export class AutocompleteService extends Disposable implements IAutocompleteServ
 				// console.log('item: ', items?.[0]?.insertText)
 				return { items: items, }
 			},
-			freeInlineCompletions: (completions) => {
+			disposeInlineCompletions: (completions: import('../../../../editor/common/languages.js').InlineCompletions, _reason: import('../../../../editor/common/languages.js').InlineCompletionsDisposeReason) => {
 				// get the `docUriStr` and the `position` of the cursor
 				const activePane = this._editorService.activeEditorPane;
 				if (!activePane) return;
@@ -921,7 +921,7 @@ export class AutocompleteService extends Disposable implements IAutocompleteServ
 				const docUriStr = resource.fsPath;
 				if (!this._autocompletionsOfDocument[docUriStr]) return;
 
-				const { prefix, } = getPrefixAndSuffixInfo(model, position)
+				const { prefix } = getPrefixAndSuffixInfo(model, position)
 
 				// go through cached items and remove matching ones
 				// autocompletion.prefix + autocompletion.insertedText ~== insertedText

@@ -50,7 +50,8 @@ const NULL_PROFILE = {
 	snippetsHome: joinPath(homeDir, 'snippets'),
 	promptsHome: joinPath(homeDir, 'prompts'),
 	extensionsResource: joinPath(homeDir, 'extensions.json'),
-	cacheHome: joinPath(homeDir, 'cache')
+	cacheHome: joinPath(homeDir, 'cache'),
+	mcpResource: joinPath(homeDir, 'mcp.json')
 };
 
 const TestNativeWindowConfiguration: INativeWindowConfiguration = {

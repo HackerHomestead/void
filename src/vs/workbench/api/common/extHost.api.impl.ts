@@ -681,6 +681,10 @@ export function createApiFactoryAndRegisterActors(accessor: ServicesAccessor): I
 			},
 			registerDocumentDropEditProvider(selector: vscode.DocumentSelector, provider: vscode.DocumentDropEditProvider, metadata?: vscode.DocumentDropEditProviderMetadata): vscode.Disposable {
 				return extHostLanguageFeatures.registerDocumentOnDropEditProvider(extension, selector, provider, metadata);
+			},
+			registerInlineEditProvider(selector: vscode.DocumentSelector, provider: vscode.InlineEditProvider): vscode.Disposable {
+				checkProposedApiEnabled(extension, 'inlineEdit');
+				return (extHostLanguageFeatures as { registerInlineEditProvider?: (ext: any, sel: any, p: any) => vscode.Disposable }).registerInlineEditProvider?.(extension, checkSelector(selector), provider) ?? new extHostTypes.Disposable(() => { });
 			}
 		};
 
@@ -1398,6 +1402,10 @@ export function createApiFactoryAndRegisterActors(accessor: ServicesAccessor): I
 				checkProposedApiEnabled(extension, 'notebookKernelSource');
 				return extHostNotebookKernels.registerKernelSourceActionProvider(extension, notebookType, provider);
 			},
+			get onDidChangeNotebookCellExecutionState() {
+				checkProposedApiEnabled(extension, 'notebookCellExecutionState');
+				return _asExtensionEvent((extHostNotebookKernels as { onDidChangeNotebookCellExecutionState?: { event: vscode.Event<unknown> } }).onDidChangeNotebookCellExecutionState?.event ?? Event.None);
+			},
 		};
 
 		// namespace: l10n
@@ -1544,7 +1552,7 @@ export function createApiFactoryAndRegisterActors(accessor: ServicesAccessor): I
 		};
 
 		// eslint-disable-next-line local/code-no-dangerous-type-assertions
-		return <typeof vscode>{
+		return <typeof vscode><unknown>{
 			version: initData.version,
 			// namespaces
 			ai,

@@ -294,6 +294,11 @@ export interface IWorkbenchConstructionOptions {
 	readonly defaultLayout?: IDefaultLayout;
 
 	/**
+	 * Void IDE: Optional welcome dialog configuration shown when editor gains focus.
+	 */
+	readonly welcomeDialog?: { title: string; message: string; buttonText: string; buttonCommand: string };
+
+	/**
 	 * Optional configuration default overrides contributed to the workbench.
 	 */
 	readonly configurationDefaults?: Record<string, any>;

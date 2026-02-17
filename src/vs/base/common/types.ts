@@ -341,3 +341,21 @@ export type DeepPartial<T> = {
  * Represents a type that is a partial version of a given type `T`, except a subset.
  */
 export type PartialExcept<T, K extends keyof T> = Partial<Omit<T, K>> & Pick<T, K>;
+
+/**
+ * Type that adds URI to a value (either as `uri` or `value` property).
+ * Used for quick pick items that need to carry a URI.
+ */
+export type WithUriValue<T> = T & { uri?: import('./uri.js').URI; value?: import('./uri.js').URI };
+
+/**
+ * Asserts that the value is one of the valid values. Throws otherwise.
+ */
+export function assertOneOf<T, U extends T>(value: T, validValues: readonly U[], message?: string): asserts value is U {
+	if (!validValues.includes(value as U)) {
+		throw new Error(message ?? `Value ${String(value)} is not one of the valid values`);
+	}
+}
+
+/** @deprecated Use assertDefined instead */
+export const assertIsDefined = assertDefined;

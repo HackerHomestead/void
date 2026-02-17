@@ -32,3 +32,17 @@ export function flakySuite(title: string, fn: () => void) /* Suite */ {
 export const randomBoolean = (): boolean => {
 	return Math.random() > 0.5;
 };
+
+/**
+ * Wait for a number of milliseconds.
+ */
+export function wait(ms: number): Promise<void> {
+	return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+/**
+ * Wait for a random number of milliseconds between 0 and maxMs.
+ */
+export function waitRandom(maxMs: number): Promise<void> {
+	return wait(Math.random() * maxMs);
+}

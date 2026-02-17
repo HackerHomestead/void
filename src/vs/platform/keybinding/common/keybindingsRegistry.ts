@@ -63,6 +63,7 @@ export const enum KeybindingWeight {
 	EditorCore = 0,
 	EditorContrib = 100,
 	WorkbenchContrib = 200,
+	VoidExtension = 250, // Void IDE extensions (between WorkbenchContrib and BuiltinExtension)
 	BuiltinExtension = 300,
 	ExternalExtension = 400
 }

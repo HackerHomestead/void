@@ -7,12 +7,12 @@ import { listProcesses } from '../../../base/node/ps.js';
 import { localize } from '../../../nls.js';
 import { IDiagnosticsService, IRemoteDiagnosticError, isRemoteDiagnosticError, PerformanceInfo, SystemInfo } from '../../diagnostics/common/diagnostics.js';
 import { IDiagnosticsMainService } from '../../diagnostics/electron-main/diagnosticsMainService.js';
-import { IProcessService, IResolvedProcessInformation } from '../common/process.js';
+import { IProcessMainService, IResolvedProcessInformation, ProcessExplorerData } from '../common/process.js';
 import { ILogService } from '../../log/common/log.js';
 import { UtilityProcess } from '../../utilityProcess/electron-main/utilityProcess.js';
 import { ProcessItem } from '../../../base/common/processes.js';
 
-export class ProcessMainService implements IProcessService {
+export class ProcessMainService implements IProcessMainService {
 
 	declare readonly _serviceBrand: undefined;
 
@@ -84,5 +84,11 @@ export class ProcessMainService implements IProcessService {
 
 			throw error;
 		}
+	}
+
+	async openProcessExplorer(_data: ProcessExplorerData): Promise<void> {
+		// Process explorer window opening is handled by the main process window service.
+		// This is a stub - the actual implementation would open a new window with processExplorer.
+		// For now we resolve; the separate process explorer window flow may need main process wiring.
 	}
 }

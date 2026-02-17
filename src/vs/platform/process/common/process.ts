@@ -31,6 +31,46 @@ export interface ISettingSearchResult {
 
 export const IProcessService = createDecorator<IProcessService>('processService');
 
+// Process Explorer (separate window) - used by electron-sandbox processExplorer
+export interface ProcessExplorerStyles {
+	backgroundColor?: string;
+	color?: string;
+	listHoverBackground?: string;
+	listHoverForeground?: string;
+	listFocusBackground?: string;
+	listFocusForeground?: string;
+	listFocusOutline?: string;
+	listActiveSelectionBackground?: string;
+	listActiveSelectionForeground?: string;
+	listHoverOutline?: string;
+	scrollbarShadowColor?: string;
+	scrollbarSliderActiveBackgroundColor?: string;
+	scrollbarSliderBackgroundColor?: string;
+	scrollbarSliderHoverBackgroundColor?: string;
+}
+
+export interface ProcessExplorerData {
+	pid: number;
+	zoomLevel: number;
+	styles: ProcessExplorerStyles;
+	platform: string;
+	applicationName: string;
+}
+
+import type { ISandboxConfiguration } from '../../../base/parts/sandbox/common/sandboxTypes.js';
+
+export interface ProcessExplorerWindowConfiguration extends ISandboxConfiguration {
+	data: ProcessExplorerData;
+}
+
+export const IProcessMainService = createDecorator<IProcessMainService>('processMainService');
+
+export interface IProcessMainService extends IProcessService {
+	readonly _serviceBrand: undefined;
+	openProcessExplorer(data: ProcessExplorerData): Promise<void>;
+	stopTracing?(): Promise<void>;
+}
+
 export interface IResolvedProcessInformation {
 	readonly pidToNames: [number, string][];
 	readonly processes: {

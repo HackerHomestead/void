@@ -41,12 +41,12 @@ export class TreeSitterTokens extends AbstractTokens {
 			this._lastLanguageId = newLanguage;
 			this._tokenizationSupport = TreeSitterTokenizationRegistry.get(newLanguage);
 			this._tokensChangedListener.value = this._tokenizationSupport?.onDidChangeTokens((e) => {
-				if (e.textModel === this._textModel) {
+				if (e?.textModel === this._textModel) {
 					this._onDidChangeTokens.fire(e.changes);
 				}
 			});
-			this._onDidChangeBackgroundTokenization.value = this._tokenizationSupport?.onDidChangeBackgroundTokenization(e => {
-				if (e.textModel === this._textModel) {
+			this._onDidChangeBackgroundTokenization.value = this._tokenizationSupport?.onDidChangeBackgroundTokenization((e: { textModel?: import('../model.js').ITextModel } | void) => {
+				if (!e || e.textModel === this._textModel) {
 					this._backgroundTokenizationState = BackgroundTokenizationState.Completed;
 					this._onDidChangeBackgroundTokenizationState.fire();
 				}
@@ -94,7 +94,7 @@ export class TreeSitterTokens extends AbstractTokens {
 	}
 
 	public override forceTokenization(lineNumber: number): void {
-		if (this._tokenizationSupport && !this.hasAccurateTokensForLine(lineNumber)) {
+		if (this._tokenizationSupport?.tokenizeEncoded && !this.hasAccurateTokensForLine(lineNumber)) {
 			this._tokenizationSupport.tokenizeEncoded(lineNumber, this._textModel);
 		}
 	}
@@ -114,7 +114,7 @@ export class TreeSitterTokens extends AbstractTokens {
 	}
 
 	public override tokenizeLinesAt(lineNumber: number, lines: string[]): LineTokens[] | null {
-		if (this._tokenizationSupport) {
+		if (this._tokenizationSupport?.guessTokensForLinesContent) {
 			const rawLineTokens = this._tokenizationSupport.guessTokensForLinesContent(lineNumber, this._textModel, lines);
 			const lineTokens: LineTokens[] = [];
 			if (rawLineTokens) {
