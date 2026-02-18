@@ -1,11 +1,32 @@
-# Phase 2: Compile Fixes (110 Errors)
+# Phase 2: Compile Fixes
 
-This document is the plan for resolving the **110 TypeScript errors** that remain after the Phase 1 upstream sync (Void → VS Code 1.102.3). The goal is to get `npm run compile` to complete with **0 errors** so the app can be built and tested.
+This document is the plan for resolving the TypeScript errors that remain after the Phase 1 upstream sync (Void → VS Code 1.102.3). The goal is to get `npm run compile` to complete with **0 errors** so the app can be built and tested.
 
-**Build command (use 8GB heap):**
-```bash
-NODE_OPTIONS=--max-old-space-size=8192 npm run compile
-```
+**See [BUILD_STATUS.md](BUILD_STATUS.md) for current build status and how to run the build.**
+
+---
+
+## Status (last updated)
+
+| Metric | Initial | Current |
+|--------|---------|---------|
+| **Compile errors** | 110 | **96** |
+| **Build passes** | No | No |
+
+### Completed (14 errors fixed)
+- **Quick wins:** arrays `pick` (incl. 1-arg form for `.map(pick('text'))`), driver `override` removed, process.contribution `stopTracing` return, working copy test `assertIsDefined` + return, urlService `force` → `FocusMode.Force`.
+- **Core services:** nativeHostService `focus`/`getScreenshot`, clipboard `triggerPaste`, workbenchTestServices stubs (always-on-top, triggerPaste, killProcess, isPortFree, etc.).
+- **Titlebar:** Resolve `'main'` to `editorGroupService.mainPart`; 17-arg `super` for MainNativeTitlebarPart / AuxiliaryNativeTitlebarPart.
+- **Terminal:** LocalPty `sendSignal` in electron-sandbox.
+
+### Remaining (96 errors)
+- Chat / prompt / attach (~40)
+- Chat tools (~8)
+- Editor inline + markdown (~15)
+- MCP (~12)
+- Workbench: watcher, tasks, terminalKeybindings, tree-sitter (~10)
+- extHost API / node (~6)
+- Other (~5)
 
 ---
 
@@ -133,19 +154,19 @@ Void tools use 3 params (no `progress`). **Fix:** Add `progress: IProgress<ITool
 
 ### 5.5 Driver / titlebar / watcher
 - **driver.ts** (1): Override modifier not in base.  
-  **Fix:** Remove `override` or add the method to the base class.
+  **Fix:** Remove `override` or add the method to the base class. ✅ **DONE**
 - **titlebarPart.ts** (3): `editorGroupsContainer` type `'main' | IEditorGroupsContainer` not assignable to `IEditorGroupsContainer`; MainNativeTitlebarPart and AuxiliaryNativeTitlebarPart expect 17 arguments but got 15.  
-  **Fix:** Resolve `'main'` to actual container (e.g. editorGroupService.mainPart) where required; check if base BrowserTitlebarPart now has 17 params and pass the extra two (e.g. nativeHostService, editorGroupService) in electron-sandbox.
+  **Fix:** Resolve `'main'` to actual container (e.g. editorGroupService.mainPart) where required; check if base BrowserTitlebarPart now has 17 params and pass the extra two (e.g. nativeHostService, editorGroupService) in electron-sandbox. ✅ **DONE**
 - **watcherClient.ts** (1): Argument missing `name` for IUtilityProcessWorkerProcess.  
   **Fix:** Add `name` to the object passed to the worker process factory.
 
 ### 5.6 Issue / process
 - **process.contribution.ts** (1): `Promise<void> | undefined` not assignable to `Promise<void>`.  
-  **Fix:** Return a resolved Promise when the optional chain yields undefined.
+  **Fix:** Return a resolved Promise when the optional chain yields undefined. ✅ **DONE**
 
 ### 5.7 Working copy test
 - **workingCopyHistoryTracker.test.ts** (2): Type 'void' not assignable to IWorkingCopyHistoryEntry; expected 2 arguments, but got 1.  
-  **Fix:** Return the correct entry type and pass 2 arguments to the API used.
+  **Fix:** Return the correct entry type and pass 2 arguments to the API used. ✅ **DONE**
 
 ---
 
@@ -171,10 +192,10 @@ Void tools use 3 params (no `progress`). **Fix:** Add `progress: IProgress<ITool
 
 ## Execution order (suggested)
 
-1. **Quick wins (single-file, low risk):** arrays `pick`, driver override, process.contribution return, working copy test, urlService force → mode.
-2. **Core services (needed for many features):** nativeHostService (focus + getScreenshot), clipboard triggerPaste, host service types; workbenchTestServices stubs.
-3. **Titlebar:** Resolve editorGroupsContainer and 17 vs 15 args (align with base class).
-4. **Terminal:** sendSignal, terminalSendSequenceCommand.
+1. **Quick wins (single-file, low risk):** arrays `pick`, driver override, process.contribution return, working copy test, urlService force → mode. ✅ **DONE**
+2. **Core services (needed for many features):** nativeHostService (focus + getScreenshot), clipboard triggerPaste, host service types; workbenchTestServices stubs. ✅ **DONE**
+3. **Titlebar:** Resolve editorGroupsContainer and 17 vs 15 args (align with base class). ✅ **DONE**
+4. **Terminal:** sendSignal ✅ **DONE**; terminalSendSequenceCommand (remaining).
 5. **Tasks:** Add 2 constructor/call arguments.
 6. **Watcher:** Add `name` to worker process.
 7. **extHost API:** workspace decode/encode overloads; notebook event type; extHostMpcNode args and URI.

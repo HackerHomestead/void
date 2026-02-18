@@ -48,6 +48,8 @@ npm run compile
 ./scripts/code.sh
 ```
 
+**Current build status:** After the Phase 1 merge, the compile has TypeScript errors. See **[docs/BUILD_STATUS.md](BUILD_STATUS.md)** for how to run the build (Node 22, 8GB heap) and **[docs/UPGRADE_PHASE_2_COMPILE_FIXES.md](UPGRADE_PHASE_2_COMPILE_FIXES.md)** for the fix plan.
+
 ---
 
 ## Incremental Sync Phases

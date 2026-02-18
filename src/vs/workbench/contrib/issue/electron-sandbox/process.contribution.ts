@@ -84,7 +84,7 @@ class StopTracing extends Action2 {
 			title: localize('stopTracing.title', "Creating trace file..."),
 			cancellable: false,
 			detail: localize('stopTracing.detail', "This can take up to one minute to complete.")
-		}, () => processService.stopTracing?.());
+		}, () => processService.stopTracing?.() ?? Promise.resolve());
 	}
 }
 registerAction2(StopTracing);

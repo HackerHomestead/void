@@ -60,6 +60,10 @@ export class NativeClipboardService implements IClipboardService {
 		return this.nativeHostService.hasClipboard(NativeClipboardService.FILE_FORMAT);
 	}
 
+	triggerPaste(targetWindowId: number): Promise<void> | undefined {
+		return this.nativeHostService.triggerPaste({ targetWindowId });
+	}
+
 	private resourcesToBuffer(resources: URI[]): VSBuffer {
 		return VSBuffer.fromString(resources.map(r => r.toString()).join('\n'));
 	}

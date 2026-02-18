@@ -63,7 +63,8 @@ suite('WorkingCopyHistoryTracker', () => {
 			timestamp: increasingTimestampCounter++ // very important to get tests to not be flaky with stable sort order
 		}, token);
 
-		return assertIsDefined(entry);
+		assertIsDefined(entry, 'Expected entry to be defined');
+		return entry;
 	}
 
 	setup(async () => {

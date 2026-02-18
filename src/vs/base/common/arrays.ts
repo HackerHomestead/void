@@ -574,6 +574,27 @@ export function getRandomElement<T>(arr: T[]): T | undefined {
 }
 
 /**
+ * Pick a subset of keys from an object.
+ * When called with one argument (a key), returns a function that picks that key from each element (for use in map).
+ */
+export function pick<K extends string>(key: K): <T extends Record<string, unknown>>(obj: T) => unknown;
+export function pick<T extends object, K extends keyof T>(obj: T, keys: readonly K[]): Pick<T, K>;
+export function pick<T extends object, K extends keyof T>(objOrKey: T | K, keys?: readonly K[]): Pick<T, K> | ((obj: Record<string, unknown>) => unknown) {
+	if (keys === undefined) {
+		const key = objOrKey as K;
+		return (obj: Record<string, unknown>) => obj[key as string];
+	}
+	const obj = objOrKey as T;
+	const result = {} as Pick<T, K>;
+	for (const key of keys) {
+		if (key in obj) {
+			(result as Record<string, unknown>)[key as string] = obj[key];
+		}
+	}
+	return result;
+}
+
+/**
  * Insert the new items in the array.
  * @param array The original array.
  * @param start The zero-based location in the array from which to start inserting elements.

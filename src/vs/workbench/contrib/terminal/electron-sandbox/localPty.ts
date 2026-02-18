@@ -80,6 +80,10 @@ export class LocalPty extends BasePty implements ITerminalChildProcess {
 		this._proxy.acknowledgeDataEvent(this.id, charCount);
 	}
 
+	sendSignal(signal: string): Promise<void> {
+		return this._proxy.sendSignal(this.id, signal);
+	}
+
 	setUnicodeVersion(version: '6' | '11'): Promise<void> {
 		return this._proxy.setUnicodeVersion(this.id, version);
 	}
